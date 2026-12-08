@@ -6,7 +6,9 @@ NucleoFold is a computational workbench for nucleus–nucleus interaction potent
 **DFMSPH22** double-folding C code (I. I. Gontchar, M. V. Chushnyakova, N. A. Khmyrova) compiled to WebAssembly, with a
 TypeScript engine as an in-browser fallback. It installs as a Progressive Web App.
 
-Live: https://dfmsph-pwa.vercel.app
+Live: https://nucleofold.vercel.app
+
+Validation against the authors' original code and published test runs: [validations/](validations/README.md)
 
 ## Features
 

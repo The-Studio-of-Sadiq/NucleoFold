@@ -1,0 +1,28 @@
+test,reaction,force,quantity,unit,published_output,original_code_rebuilt,nucleofold_engine,match,note
+Test_run_1,p+58Ni,NL2 (key_vNN 12; no DD),R_b,fm,7.70,7.70,7.68,deliberate fix,NucleoFold reads R_b at the grid point of the maximum; the original reports it two steps (2 x 0.01 fm) late
+Test_run_1,p+58Ni,NL2 (key_vNN 12; no DD),U_b,MeV,4.80,4.80,4.80,yes,
+Test_run_1,p+58Ni,NL2 (key_vNN 12; no DD),hbar_omega,MeV,4.27,4.27,6.12,deliberate fix,factor 2 from U = B + C2 x^2 (sqrt 2) and C2b taken at the corrected R_b
+Test_run_1,p+58Ni,NL2 (key_vNN 12; no DD),B_Z,MeV,5.75,5.75,5.75,yes,
+Test_run_1,p+58Ni,NL2 (key_vNN 12; no DD),R_b/(RP0+RT0),,1.317,1.317,1.314,follows R_b,
+Test_run_1,p+58Ni,NL2 (key_vNN 12; no DD),U_b/B_Z,,0.835,0.835,0.835,yes,
+Test_run_1,p+58Ni,NL2 (key_vNN 12; no DD),C2b,MeV/fm^2,-0.43,-0.43,-0.44,follows R_b,
+Test_run_1,p+58Ni,NL2 (key_vNN 12; no DD),C3b,MeV/fm^3,0.18,0.18,0.22,follows R_b,
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),R_b,fm,10.95,10.95,10.93,deliberate fix,see Test_run_1
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),U_b,MeV,38.10,38.10,38.10,yes,
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),hbar_omega,MeV,2.71,2.71,3.87,deliberate fix,see Test_run_1
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),B_Z,MeV,43.20,43.20,43.20,yes,
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),R_b/(RP0+RT0),,1.264,1.264,1.261,follows R_b,
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),U_b/B_Z,,0.882,0.882,0.882,yes,
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),C2b,MeV/fm^2,-1.93,-1.93,-1.97,follows R_b,
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),C3b,MeV/fm^3,0.62,0.62,0.79,follows R_b,
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),WS fit points (i1chi2),,96,96,96,yes,
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),V_WS,MeV,-1240,-1240,-1240,yes,
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),r_WS,fm,0.850,0.850,0.850,yes,
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),a_WS,fm,0.790,0.790,0.790,yes,
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),chi2_WS min,,4.6e-4,4.6e-4,4.5e-4,close,same best-fit parameters; small difference in the minimum chi2
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),A0_GK,,11.0,11.0,11.0,yes,
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),A1_GK,,4.0,4.0,4.0,yes,
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),A2_GK,,6.0,6.0,6.0,yes,
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),r0_GK,fm,1.400,1.400,1.400,yes,
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),a_GK,fm,0.480,0.480,0.480,yes,
+Test_run_2,12C+120Te,M3Y-Paris finite-range exchange + CDM3Y3 (key_DD 3),chi2_GK min,,5.6e-4,5.6e-4,5.28e-4,close,same best-fit parameters; small difference in the minimum chi2

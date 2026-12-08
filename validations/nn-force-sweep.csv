@@ -1,0 +1,19 @@
+key_vNN,force,engine,R_b_fm,U_b_MeV,hbar_omega_MeV,B_Z_MeV,U_b_over_B_Z,C2b,C3b,WS_points,barrier
+0,M3Y-Reid,original,10.83,38.56,2.78,43.20,0.892,-2.03,0.67,95,normal
+0,M3Y-Reid,NucleoFold,10.81,38.56,3.97,43.20,0.892,-2.08,0.85,94,normal
+1,M3Y-Paris,original,10.81,38.59,2.78,43.20,0.893,-2.04,0.72,94,normal
+1,M3Y-Paris,NucleoFold,10.79,38.59,3.98,43.20,0.893,-2.08,0.90,95,normal
+2,Migdal,original,10.65,39.17,2.79,43.20,0.907,-2.04,0.59,94,normal
+2,Migdal,NucleoFold,10.63,39.17,3.98,43.20,0.907,-2.08,0.78,93,normal
+11,RMF NL1,original,8.02,372.68,39.16,43.20,8.626,-403.43,-49.58,41,repulsive (no physical barrier)
+11,RMF NL1,NucleoFold,8.00,372.68,53.77,43.20,8.626,-380.23,-46.80,40,repulsive (no physical barrier)
+12,RMF NL2,original,10.57,39.30,2.75,43.20,0.910,-1.99,0.62,92,normal
+12,RMF NL2,NucleoFold,10.55,39.30,3.93,43.20,0.910,-2.03,0.79,93,normal
+13,RMF NL3,original,3.12,2975.49,59.46,43.20,68.874,-930.09,-200.13,16,repulsive (no physical barrier)
+13,RMF NL3,NucleoFold,3.10,2975.49,81.68,43.20,68.874,-877.51,-183.19,15,repulsive (no physical barrier)
+14,RMF FSUGold,original,8.02,950.81,64.76,43.20,22.008,-1103.10,-135.70,41,repulsive (no physical barrier)
+14,RMF FSUGold,NucleoFold,8.00,950.81,88.91,43.20,22.008,-1039.61,-128.09,40,repulsive (no physical barrier)
+21,RMF TM1,original,12.60,33.68,2.64,43.20,0.780,-1.84,0.78,110,normal
+21,RMF TM1,NucleoFold,12.58,33.68,3.79,43.20,0.780,-1.89,0.94,110,normal
+23,RMF HS,original,10.18,40.38,2.60,43.20,0.935,-1.77,0.41,89,normal
+23,RMF HS,NucleoFold,10.16,40.38,3.70,43.20,0.935,-1.80,0.56,89,normal
