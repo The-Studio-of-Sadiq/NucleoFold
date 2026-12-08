@@ -4,20 +4,23 @@
  */
 import type { CalculationInput, FitSettings, NNForceParams } from '../types/dfmsph.js';
 
-/* INP_NN_forces.c as validated against the DFMSPH22 paper (see nativeRunner.ts history) */
+/* INP_NN_forces.c exactly as shipped with DFMSPH22 (Mendeley Data 10.17632/n6bsf4zxcz.3, Test_run_1).
+ * RMF rows: m_om m_ro m_si g_om g_ro g_si g_2 g_3 ksi J00(Adel). The C code squares each coupling (R3Y form).
+ * Checked 2026-12-08: the authors' unmodified code and this engine give identical barriers with this table;
+ * without density dependence NL1, NL3 and FSU are repulsive at the barrier in both, NL2, TM1 and HS are not. */
 export const DEFAULT_NN_PARAMS: NNForceParams = {
   reidExchange: [4631.38, -1787.13, -7.8474, 4.0, 2.5, 0.7072],
-  reidDirect: [7999.0, -2134.0, -276.0, 0.005, 4.0, 2.5],
+  reidDirect: [7999.0, -2134.0, -276.0, 0.002, 4.0, 2.5],
   parisExchange: [-1524.25, -518.75, -7.8474, 4.0, 2.5, 0.7072],
-  parisDirect: [11061.625, -2537.5, -592.0, 0.005, 4.0, 2.5],
+  parisDirect: [11061.625, -2537.5, -592.0, 0.002, 4.0, 2.5],
   migdal: [-2.59, 0.54, 0.09, 0.42, 300.0],
   rmf: [
-    [783.0, 763.0, 492.25, 11.666, 4.961, 10.138, -12.172, -36.265, 0.0, -276.0],
-    [783.0, 763.0, 504.89, 11.493, 5.500, 9.111, -13.160, -1.610, 0.0, -276.0],
-    [782.5, 763.0, 508.19, 12.868, 4.474, 10.217, -10.431, -28.885, 0.0, -276.0],
-    [783.0, 763.0, 526.06, 12.601, 4.470, 10.444, -6.909, -15.834, 0.0, -276.0],
-    [783.0, 763.0, 511.11, 12.614, 4.632, 10.029, -7.233, 0.618, 71.308, -276.0],
-    [783.0, 763.0, 514.82, 12.827, 4.341, 10.320, -8.150, -8.420, 0.0, -276.0]
+    [795.359, 763.0, 492.25, 13.285, 4.975, 10.138, -12.172, -36.265, 0.0, -592.0],
+    [780.0, 763.0, 504.89, 11.493, 5.507, 9.111, -2.304, 13.783, 0.0, -592.0],
+    [782.501, 763.0, 508.194, 12.868, 4.474, 10.271, -10.431, -28.885, 0.0, -592.0],
+    [782.5, 763.0, 491.5, 14.298, 11.767, 10.592, -4.238, -49.805, 2.046, 0.0],
+    [783.0, 770.0, 511.198, 12.614, 4.632, 10.029, -7.233, 0.618, 71.307, 0.0],
+    [783.0, 770.0, 520.0, 13.8, 8.08, 10.47, 0.0, 0.0, 0.0, -276.0]
   ]
 };
 
