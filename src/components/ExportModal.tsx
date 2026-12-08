@@ -53,7 +53,7 @@ ${output.systemName} & ${b.V_b} & ${b.R_b} & ${b.hbar_omega} \\\\
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-      <div className="bg-[#0c0c0e] border border-gray-800 rounded-xl max-w-lg w-full p-6 shadow-2xl relative space-y-4">
+      <div className="nf-card max-w-lg w-full p-6 shadow-2xl relative space-y-4">
         
         {/* Header */}
         <div className="flex items-center justify-between border-b border-gray-800 pb-3">
@@ -80,7 +80,7 @@ ${output.systemName} & ${b.V_b} & ${b.R_b} & ${b.hbar_omega} \\\\
             </div>
             <button
               onClick={() => downloadFile('dfmsph22.out', output?.cOutputText || '', 'text/plain')}
-              className="px-3 py-1.5 rounded bg-cyan-600 hover:bg-cyan-500 text-[#09090b] font-bold text-[10px] uppercase tracking-wider"
+              className="px-3 py-1.5 rounded bg-cyan-600 hover:bg-cyan-500 text-nf-bg font-bold text-[10px] uppercase tracking-wider"
             >
               Download .out
             </button>
@@ -94,7 +94,7 @@ ${output.systemName} & ${b.V_b} & ${b.R_b} & ${b.hbar_omega} \\\\
             </div>
             <button
               onClick={() => downloadFile(`${output?.systemName.replace(/[^a-zA-Z0-9]/g, '_')}.csv`, generateCsv(), 'text/csv')}
-              className="px-3 py-1.5 rounded bg-cyan-600 hover:bg-cyan-500 text-[#09090b] font-bold text-[10px] uppercase tracking-wider"
+              className="px-3 py-1.5 rounded bg-cyan-600 hover:bg-cyan-500 text-nf-bg font-bold text-[10px] uppercase tracking-wider"
             >
               Download .csv
             </button>
@@ -140,7 +140,7 @@ ${output.systemName} & ${b.V_b} & ${b.R_b} & ${b.hbar_omega} \\\\
                 setCopiedFormat('latex');
                 setTimeout(() => setCopiedFormat(null), 2000);
               }}
-              className="px-3 py-1.5 rounded bg-amber-600 hover:bg-amber-500 text-[#09090b] font-bold text-[10px] uppercase tracking-wider flex items-center space-x-1"
+              className="px-3 py-1.5 rounded bg-amber-600 hover:bg-amber-500 text-nf-bg font-bold text-[10px] uppercase tracking-wider flex items-center space-x-1"
             >
               {copiedFormat === 'latex' ? <Check className="w-3 h-3" /> : null}
               <span>{copiedFormat === 'latex' ? 'Copied' : 'Copy LaTeX'}</span>

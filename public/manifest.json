@@ -1,11 +1,11 @@
 {
-  "name": "DFMSPH22 - Double Folding Potential Calculator",
-  "short_name": "DFMSPH22",
-  "description": "PWA GUI for DFMSPH22: Double folding interaction potential calculation for two spherical nuclei.",
+  "name": "NucleoFold - Nuclear Potential Workbench",
+  "short_name": "NucleoFold",
+  "description": "A computational workbench for nucleus-nucleus interaction potentials and Coulomb barriers, powered by the DFMSPH22 double-folding C code.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#1e1b4b",
+  "background_color": "#101827",
+  "theme_color": "#101827",
   "orientation": "any",
   "icons": [
     {

@@ -77,7 +77,7 @@ export const CodeViewer: React.FC<CodeViewerProps> = ({ output }) => {
   const currentFilename = selectedFile === 'output' ? 'dfmsph22.out' : selectedFile === 'log' ? 'dfmsph22_execution.log' : selectedFile;
 
   return (
-    <div className="bg-[#0c0c0e] border border-gray-800 rounded-xl p-3 sm:p-5 shadow-2xl space-y-4 w-full max-w-full min-w-0 overflow-hidden">
+    <div className="nf-card p-3 sm:p-5 shadow-2xl space-y-4 w-full max-w-full min-w-0 overflow-hidden">
       
       {/* Header & Controls */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-gray-800 pb-3">
@@ -103,7 +103,7 @@ export const CodeViewer: React.FC<CodeViewerProps> = ({ output }) => {
 
           <button
             onClick={() => handleDownload(currentFilename, currentContent)}
-            className="flex items-center space-x-1.5 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider rounded bg-cyan-600 hover:bg-cyan-500 text-[#09090b] font-bold transition-colors"
+            className="flex items-center space-x-1.5 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider rounded bg-cyan-600 hover:bg-cyan-500 text-nf-bg font-bold transition-colors"
           >
             <Download className="w-3 h-3 shrink-0" />
             <span>Download {currentFilename}</span>

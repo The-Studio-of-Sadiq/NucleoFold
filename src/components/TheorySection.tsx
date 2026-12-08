@@ -6,13 +6,13 @@ export const TheorySection: React.FC = () => {
     <div className="space-y-6 text-gray-300">
       
       {/* Title */}
-      <div className="bg-[#0c0c0e] border border-gray-800 rounded-xl p-6 shadow-2xl">
+      <div className="nf-card p-6">
         <div className="flex items-start space-x-4">
           <div className="p-3 bg-gray-900 rounded-lg border border-gray-800">
             <BookOpen className="w-6 h-6 text-cyan-400" />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-white uppercase tracking-wider">
+            <h2 className="text-sm font-bold text-nf-text tracking-tight">
               Double Folding Model (DFM) Theoretical Framework
             </h2>
             <p className="text-xs text-gray-400 mt-1">
@@ -26,7 +26,7 @@ export const TheorySection: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         
         {/* Double Folding Integral */}
-        <div className="bg-[#0c0c0e] border border-gray-800 rounded-xl p-5 shadow-2xl space-y-3">
+        <div className="nf-card p-5 space-y-3">
           <div className="flex items-center space-x-2 border-b border-gray-800 pb-2">
             <Calculator className="w-4 h-4 text-cyan-400" />
             <h3 className="text-xs font-bold text-gray-200 uppercase tracking-widest">1. Double Folding Integral V_DF(R)</h3>
@@ -46,7 +46,7 @@ export const TheorySection: React.FC = () => {
         </div>
 
         {/* Effective NN Interactions */}
-        <div className="bg-[#0c0c0e] border border-gray-800 rounded-xl p-5 shadow-2xl space-y-3">
+        <div className="nf-card p-5 space-y-3">
           <div className="flex items-center space-x-2 border-b border-gray-800 pb-2">
             <Zap className="w-4 h-4 text-amber-400" />
             <h3 className="text-xs font-bold text-gray-200 uppercase tracking-widest">2. Effective Nucleon-Nucleon Forces</h3>
@@ -62,7 +62,7 @@ export const TheorySection: React.FC = () => {
         </div>
 
         {/* Nuclear Density Models */}
-        <div className="bg-[#0c0c0e] border border-gray-800 rounded-xl p-5 shadow-2xl space-y-3">
+        <div className="nf-card p-5 space-y-3">
           <div className="flex items-center space-x-2 border-b border-gray-800 pb-2">
             <Layers className="w-4 h-4 text-purple-400" />
             <h3 className="text-xs font-bold text-gray-200 uppercase tracking-widest">3. Nuclear Matter Densities ρ(r)</h3>
@@ -76,7 +76,7 @@ export const TheorySection: React.FC = () => {
         </div>
 
         {/* Wong Formula for Fusion Cross Sections */}
-        <div className="bg-[#0c0c0e] border border-gray-800 rounded-xl p-5 shadow-2xl space-y-3">
+        <div className="nf-card p-5 space-y-3">
           <div className="flex items-center space-x-2 border-b border-gray-800 pb-2">
             <Atom className="w-4 h-4 text-cyan-400" />
             <h3 className="text-xs font-bold text-gray-200 uppercase tracking-widest">4. Wong Fusion Cross Section Formula</h3>

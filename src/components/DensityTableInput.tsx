@@ -257,7 +257,7 @@ export const DensityTableInput: React.FC<DensityTableInputProps> = ({
           value={pasteText}
           onChange={e => setPasteText(e.target.value)}
           placeholder="Paste tabulated density rows here (e.g. R rho_p rho_n, or DFMSPH inp_rhoP.c)..."
-          className={`w-full bg-gray-900 border border-gray-700 rounded px-2.5 py-1.5 text-[11px] text-gray-200 font-mono outline-none ${focusBorder}`}
+          className={`w-full bg-nf-bg border border-nf-border rounded-nf-sm px-2.5 py-1.5 text-[11px] text-gray-200 font-mono outline-none ${focusBorder}`}
         />
         <div className="flex items-center justify-between gap-2">
           <p className="text-[10px] font-mono text-gray-500">

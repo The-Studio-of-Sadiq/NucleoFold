@@ -1,27 +1,35 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DFMSPH22 - Double Folding Interaction Potential Calculator</title>
-    <meta name="description" content="Web-based PWA application for DFMSPH22: C program for computing double-folding nucleus-nucleus interaction potentials, Coulomb barriers, nuclear density distributions, and analytical fitting." />
-    <meta name="theme-color" content="#1e1b4b" />
+    <title>NucleoFold - Nuclear Potential Workbench</title>
+    <meta name="description" content="NucleoFold: a computational workbench for nucleus-nucleus interaction potentials and Coulomb barriers, powered by the DFMSPH22 double-folding C code (Gontchar, Chushnyakova, Khmyrova)." />
+    <meta name="theme-color" content="#101827" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="DFMSPH22" />
+    <meta name="apple-mobile-web-app-title" content="NucleoFold" />
     <link rel="icon" type="image/svg+xml" href="/pwa-icon.svg" />
     <link rel="apple-touch-icon" href="/pwa-icon.svg" />
     <link rel="manifest" href="/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      /* Apply the saved theme before first paint (no flash) */
+      try {
+        var t = localStorage.getItem('nf-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
   </head>
-  <body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+  <body class="min-h-screen font-sans antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').then((reg) => {
-            console.log('DFMSPH22 Service Worker registered successfully:', reg.scope);
-          }).catch((err) => {
+          navigator.serviceWorker.register('/sw.js').catch((err) => {
             console.warn('Service Worker registration failed:', err);
           });
         });
@@ -29,4 +37,3 @@
     </script>
   </body>
 </html>
-

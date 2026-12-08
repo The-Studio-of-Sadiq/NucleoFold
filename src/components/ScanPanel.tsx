@@ -1,3 +1,4 @@
+import { useChartColors } from '../hooks/useTheme';
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
   ResponsiveContainer,
@@ -171,6 +172,7 @@ function triggerDownload(filename: string, content: string, mime: string) {
 }
 
 export const ScanPanel: React.FC<ScanPanelProps> = ({ input, cEngineAvailable }) => {
+  const cc = useChartColors();
   const initialEnergy = useMemo(() => defaultEnergyRange(input.energyLab), []);
   const [mode, setMode] = useState<ScanMode>('energy');
 
@@ -530,7 +532,7 @@ export const ScanPanel: React.FC<ScanPanelProps> = ({ input, cEngineAvailable })
   return (
     <div className="space-y-6">
       {/* Configuration Card */}
-      <div className="bg-[#0c0c0e] border border-gray-800 rounded-xl p-4 sm:p-5 shadow-2xl space-y-4">
+      <div className="nf-card p-4 sm:p-5 shadow-2xl space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-800 pb-3">
           <div>
             <h2 className="text-xs font-bold text-gray-300 uppercase tracking-widest flex items-center space-x-2">
@@ -543,7 +545,7 @@ export const ScanPanel: React.FC<ScanPanelProps> = ({ input, cEngineAvailable })
           </div>
 
           {/* Mode Toggle */}
-          <div className="flex items-center bg-[#09090b] p-1 rounded-lg border border-gray-800 font-mono text-xs self-start">
+          <div className="flex items-center bg-nf-bg p-1 rounded-lg border border-gray-800 font-mono text-xs self-start">
             <button
               type="button"
               disabled={isRunning}
@@ -713,7 +715,7 @@ export const ScanPanel: React.FC<ScanPanelProps> = ({ input, cEngineAvailable })
               onClick={handleRunScan}
               className={`flex items-center space-x-1.5 px-4 py-2 rounded-lg font-mono text-xs font-bold uppercase tracking-wider transition-all ${
                 canRun
-                  ? 'bg-cyan-500 hover:bg-cyan-400 text-[#09090b] shadow-[0_0_12px_rgba(6,182,212,0.3)]'
+                  ? 'bg-cyan-500 hover:bg-cyan-400 text-nf-bg '
                   : 'bg-gray-800 text-gray-500 cursor-not-allowed'
               }`}
             >
@@ -746,7 +748,7 @@ export const ScanPanel: React.FC<ScanPanelProps> = ({ input, cEngineAvailable })
       {rows.length > 0 && (
         <>
           {/* Line Chart */}
-          <div className="bg-[#0c0c0e] border border-gray-800 rounded-xl p-4 sm:p-5 shadow-2xl space-y-4">
+          <div className="nf-card p-4 sm:p-5 shadow-2xl space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-800 pb-3">
               <div>
                 <h3 className="text-xs font-bold text-gray-300 uppercase tracking-widest">
@@ -775,49 +777,49 @@ export const ScanPanel: React.FC<ScanPanelProps> = ({ input, cEngineAvailable })
             <div className="h-[260px] sm:h-[340px] w-full min-w-0">
               <ResponsiveContainer width="100%" height="100%">
                 <RechartsLineChart data={chartData} margin={{ top: 15, right: 25, left: 10, bottom: 25 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#27272a" opacity={0.8} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={cc.border} opacity={0.8} />
                   <XAxis
                     dataKey="x"
                     type="number"
                     domain={['dataMin', 'dataMax']}
-                    tick={{ fill: '#71717a', fontSize: 10, fontFamily: 'monospace' }}
+                    tick={{ fill: cc.muted, fontSize: 10, fontFamily: 'IBM Plex Mono, monospace' }}
                     label={{
                       value: mode === 'energy' ? 'E_lab (MeV)' : 'Mass Number A',
                       position: 'insideBottom',
                       offset: -15,
-                      fill: '#71717a',
+                      fill: cc.muted,
                       fontSize: 11,
-                      fontFamily: 'monospace'
+                      fontFamily: 'IBM Plex Mono, monospace'
                     }}
                   />
                   <YAxis
-                    tick={{ fill: '#71717a', fontSize: 10, fontFamily: 'monospace' }}
+                    tick={{ fill: cc.muted, fontSize: 10, fontFamily: 'IBM Plex Mono, monospace' }}
                     label={{
                       value: activeMetricMeta.unit ? `${activeMetricMeta.value} (${activeMetricMeta.unit})` : activeMetricMeta.value,
                       angle: -90,
                       position: 'insideLeft',
                       offset: 0,
-                      fill: '#71717a',
+                      fill: cc.muted,
                       fontSize: 11,
-                      fontFamily: 'monospace'
+                      fontFamily: 'IBM Plex Mono, monospace'
                     }}
                   />
                   <Tooltip
-                    contentStyle={{ backgroundColor: '#09090b', borderColor: '#27272a', borderRadius: '8px', fontSize: '11px', fontFamily: 'monospace' }}
+                    contentStyle={{ backgroundColor: cc.surface, borderColor: cc.border, borderRadius: '10px', color: cc.text, fontSize: '11px', fontFamily: 'IBM Plex Mono, monospace' }}
                     labelFormatter={val => (mode === 'energy' ? `E_lab = ${val} MeV` : `A = ${val}`)}
                     formatter={(val: any) => [
                       `${Number(val).toFixed(4)}${activeMetricMeta.unit ? ` ${activeMetricMeta.unit}` : ''}`,
                       activeMetricMeta.label
                     ]}
                   />
-                  <Legend verticalAlign="top" wrapperStyle={{ fontSize: '11px', fontFamily: 'monospace' }} />
+                  <Legend verticalAlign="top" wrapperStyle={{ fontSize: '11px', fontFamily: 'IBM Plex Mono, monospace' }} />
                   <Line
                     type="monotone"
                     dataKey="y"
                     name={activeMetricMeta.label}
-                    stroke="#06b6d4"
+                    stroke={cc.primary}
                     strokeWidth={2.5}
-                    dot={{ r: 3.5, fill: '#06b6d4', stroke: '#09090b', strokeWidth: 1.5 }}
+                    dot={{ r: 3.5, fill: cc.primary, stroke: cc.surface, strokeWidth: 1.5 }}
                     activeDot={{ r: 5 }}
                   />
                 </RechartsLineChart>
@@ -826,7 +828,7 @@ export const ScanPanel: React.FC<ScanPanelProps> = ({ input, cEngineAvailable })
           </div>
 
           {/* Results Table & Export Buttons */}
-          <div className="bg-[#0c0c0e] border border-gray-800 rounded-xl p-4 sm:p-5 shadow-2xl space-y-4">
+          <div className="nf-card p-4 sm:p-5 shadow-2xl space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-800 pb-3">
               <div>
                 <h3 className="text-xs font-bold text-gray-300 uppercase tracking-widest">

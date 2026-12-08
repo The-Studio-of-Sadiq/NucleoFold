@@ -196,6 +196,7 @@ export interface CalculationOutput {
   cLogText?: string;
   isNativeExecution?: boolean;
   native?: NativeSummary;   /* present only when the C engine ran */
+  runtimeMs?: number;       /* wall-clock time of the run, measured in the browser */
 }
 
 export interface PresetReaction {

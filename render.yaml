@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: dfmsph22-pwa
+    name: nucleofold
     env: node
     region: oregon
     plan: free

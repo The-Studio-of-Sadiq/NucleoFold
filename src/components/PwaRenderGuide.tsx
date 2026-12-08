@@ -6,13 +6,13 @@ export const PwaRenderGuide: React.FC = () => {
     <div className="space-y-6">
       
       {/* Banner */}
-      <div className="bg-[#0c0c0e] border border-gray-800 rounded-xl p-6 shadow-2xl">
+      <div className="nf-card p-6">
         <div className="flex items-start space-x-4">
           <div className="p-3 bg-gray-900 rounded-lg border border-gray-800">
             <Server className="w-6 h-6 text-cyan-400" />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-white uppercase tracking-wider">
+            <h2 className="text-sm font-bold text-nf-text tracking-tight">
               Render.com & PWA Deployment Architecture
             </h2>
             <p className="text-xs text-gray-400 mt-1">
@@ -26,7 +26,7 @@ export const PwaRenderGuide: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         
         {/* Render.com Config Card */}
-        <div className="bg-[#0c0c0e] border border-gray-800 rounded-xl p-5 shadow-2xl space-y-4">
+        <div className="nf-card p-5 space-y-4">
           <div className="flex items-center space-x-2 border-b border-gray-800 pb-3">
             <Globe className="w-4 h-4 text-cyan-400" />
             <h3 className="text-xs font-bold text-gray-200 uppercase tracking-widest">Render.com Blueprint Configuration</h3>
@@ -55,7 +55,7 @@ export const PwaRenderGuide: React.FC = () => {
             <div className="text-gray-500 text-[10px] uppercase font-bold mb-1">render.yaml</div>
             <pre className="text-cyan-400">{`services:
   - type: web
-    name: dfmsph22-pwa
+    name: nucleofold
     env: node
     buildCommand: npm install && npm run build
     startCommand: npm start`}</pre>
@@ -63,7 +63,7 @@ export const PwaRenderGuide: React.FC = () => {
         </div>
 
         {/* Progressive Web App Card */}
-        <div className="bg-[#0c0c0e] border border-gray-800 rounded-xl p-5 shadow-2xl space-y-4">
+        <div className="nf-card p-5 space-y-4">
           <div className="flex items-center space-x-2 border-b border-gray-800 pb-3">
             <Smartphone className="w-4 h-4 text-purple-400" />
             <h3 className="text-xs font-bold text-gray-200 uppercase tracking-widest">Progressive Web App (PWA) Capabilities</h3>

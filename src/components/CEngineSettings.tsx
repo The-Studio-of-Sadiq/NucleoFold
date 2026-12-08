@@ -136,7 +136,7 @@ export const CEngineSettings: React.FC<CEngineSettingsProps> = ({
                     const parsed = parseFloat(e.target.value);
                     updateVectorParam(blockKey, idx, Number.isFinite(parsed) ? parsed : 0);
                   }}
-                  className="w-full bg-gray-900 border border-gray-700 rounded px-2 py-1 text-xs text-amber-400 font-mono outline-none focus:border-amber-500"
+                  className="w-full bg-nf-bg border border-nf-border rounded-nf-sm px-2 py-1 text-xs text-nf-text font-mono outline-none focus:border-nf-primary"
                 />
               </div>
             );
@@ -175,7 +175,7 @@ export const CEngineSettings: React.FC<CEngineSettingsProps> = ({
                     const parsed = parseFloat(e.target.value);
                     updateRmfParam(rowIdx, colIdx, Number.isFinite(parsed) ? parsed : 0);
                   }}
-                  className="w-full bg-gray-900 border border-gray-700 rounded px-2 py-1 text-xs text-amber-400 font-mono outline-none focus:border-amber-500"
+                  className="w-full bg-nf-bg border border-nf-border rounded-nf-sm px-2 py-1 text-xs text-nf-text font-mono outline-none focus:border-nf-primary"
                 />
               </div>
             );
@@ -201,7 +201,7 @@ export const CEngineSettings: React.FC<CEngineSettingsProps> = ({
           onChangeRange({ ...range, min: Number.isFinite(parsed) ? parsed : 0 });
         }}
         title={`${label} min`}
-        className="bg-gray-900 border border-gray-700 rounded px-2 py-1 text-xs text-cyan-400 font-mono outline-none focus:border-cyan-500"
+        className="bg-nf-bg border border-nf-border rounded-nf-sm px-2 py-1 text-xs text-nf-text font-mono outline-none focus:border-nf-primary"
       />
       <input
         type="number"
@@ -212,7 +212,7 @@ export const CEngineSettings: React.FC<CEngineSettingsProps> = ({
           onChangeRange({ ...range, max: Number.isFinite(parsed) ? parsed : 0 });
         }}
         title={`${label} max`}
-        className="bg-gray-900 border border-gray-700 rounded px-2 py-1 text-xs text-cyan-400 font-mono outline-none focus:border-cyan-500"
+        className="bg-nf-bg border border-nf-border rounded-nf-sm px-2 py-1 text-xs text-nf-text font-mono outline-none focus:border-nf-primary"
       />
       <input
         type="number"
@@ -223,13 +223,13 @@ export const CEngineSettings: React.FC<CEngineSettingsProps> = ({
           onChangeRange({ ...range, step: Number.isFinite(parsed) ? parsed : 0.01 });
         }}
         title={`${label} step`}
-        className="bg-gray-900 border border-gray-700 rounded px-2 py-1 text-xs text-cyan-400 font-mono outline-none focus:border-cyan-500"
+        className="bg-nf-bg border border-nf-border rounded-nf-sm px-2 py-1 text-xs text-nf-text font-mono outline-none focus:border-nf-primary"
       />
     </div>
   );
 
   return (
-    <div className="bg-[#09090b] rounded-lg border border-gray-800 overflow-hidden">
+    <div className="bg-nf-bg rounded-lg border border-gray-800 overflow-hidden">
       <button
         type="button"
         aria-expanded={isOpen}
@@ -269,7 +269,7 @@ export const CEngineSettings: React.FC<CEngineSettingsProps> = ({
                 <select
                   value={displayedKeyVN}
                   onChange={e => setInput(prev => ({ ...prev, key_vN: parseInt(e.target.value, 10) }))}
-                  className="w-full bg-gray-900 border border-gray-700 rounded px-2 py-1.5 text-xs text-gray-200 font-mono outline-none focus:border-cyan-500"
+                  className="w-full bg-nf-bg border border-nf-border rounded-nf-sm px-2 py-1.5 text-xs text-nf-text font-mono outline-none focus:border-nf-primary"
                 >
                   {KEY_VN_OPTIONS.map(opt => (
                     <option key={opt.value} value={opt.value}>
@@ -286,7 +286,7 @@ export const CEngineSettings: React.FC<CEngineSettingsProps> = ({
                 <select
                   value={displayedKeyD}
                   onChange={e => setInput(prev => ({ ...prev, key_D: parseInt(e.target.value, 10) }))}
-                  className="w-full bg-gray-900 border border-gray-700 rounded px-2 py-1.5 text-xs text-gray-200 font-mono outline-none focus:border-cyan-500"
+                  className="w-full bg-nf-bg border border-nf-border rounded-nf-sm px-2 py-1.5 text-xs text-nf-text font-mono outline-none focus:border-nf-primary"
                 >
                   {KEY_D_OPTIONS.map(opt => (
                     <option key={opt.value} value={opt.value}>
@@ -308,7 +308,7 @@ export const CEngineSettings: React.FC<CEngineSettingsProps> = ({
                     const parsed = parseFloat(e.target.value);
                     setInput(prev => ({ ...prev, AdelCorr: Number.isFinite(parsed) ? parsed : 0 }));
                   }}
-                  className="w-full bg-gray-900 border border-gray-700 rounded px-2.5 py-1.5 text-xs text-amber-400 font-mono outline-none focus:border-amber-500"
+                  className="w-full bg-nf-bg border border-nf-border rounded-nf-sm px-2.5 py-1.5 text-xs text-nf-text font-mono outline-none focus:border-nf-primary"
                 />
               </div>
             </div>
@@ -321,9 +321,8 @@ export const CEngineSettings: React.FC<CEngineSettingsProps> = ({
               <div>• RMF (key_vN = 11–23) uses zero-range exchange with the Adel of its parameter row.</div>
               {displayedKeyVN > 2 && (
                 <div className="text-amber-400">
-                  • The default RMF parameter rows are not the DFMSPH22 authors' table: only the NL3 row matches the published couplings.
-                  The C code squares every coupling (R3Y form) and expects ξ ≈ 0.6, so TM1's ξ = 71.3 makes it far too attractive, and NL1/NL3
-                  come out repulsive at the barrier. Check the values in the editor below before trusting RMF results.
+                  • RMF rows are the DFMSPH22 authors' published table. Without density dependence, NL1, NL3 and FSU give a
+                  repulsive potential near the barrier (the authors' original code does the same); NL2, TM1 and HS give normal barriers.
                 </div>
               )}
             </div>
@@ -408,7 +407,7 @@ export const CEngineSettings: React.FC<CEngineSettingsProps> = ({
                     const parsed = parseFloat(e.target.value);
                     updateFit(d => { d.fRBstart = Number.isFinite(parsed) ? parsed : 1.25; });
                   }}
-                  className="w-full bg-gray-900 border border-gray-700 rounded px-2 py-1 text-xs text-cyan-400 font-mono outline-none focus:border-cyan-500"
+                  className="w-full bg-nf-bg border border-nf-border rounded-nf-sm px-2 py-1 text-xs text-nf-text font-mono outline-none focus:border-nf-primary"
                 />
               </div>
               <div>
@@ -423,7 +422,7 @@ export const CEngineSettings: React.FC<CEngineSettingsProps> = ({
                     const parsed = parseFloat(e.target.value);
                     updateFit(d => { d.fRBfin = Number.isFinite(parsed) ? parsed : 0.75; });
                   }}
-                  className="w-full bg-gray-900 border border-gray-700 rounded px-2 py-1 text-xs text-cyan-400 font-mono outline-none focus:border-cyan-500"
+                  className="w-full bg-nf-bg border border-nf-border rounded-nf-sm px-2 py-1 text-xs text-nf-text font-mono outline-none focus:border-nf-primary"
                 />
               </div>
               <div>
@@ -439,7 +438,7 @@ export const CEngineSettings: React.FC<CEngineSettingsProps> = ({
                     const parsed = parseInt(e.target.value, 10);
                     updateFit(d => { d.deliR = Number.isFinite(parsed) && parsed >= 1 ? parsed : 1; });
                   }}
-                  className="w-full bg-gray-900 border border-gray-700 rounded px-2 py-1 text-xs text-cyan-400 font-mono outline-none focus:border-cyan-500"
+                  className="w-full bg-nf-bg border border-nf-border rounded-nf-sm px-2 py-1 text-xs text-nf-text font-mono outline-none focus:border-nf-primary"
                 />
               </div>
             </div>
@@ -532,7 +531,7 @@ export const CEngineSettings: React.FC<CEngineSettingsProps> = ({
                       const clamped = Number.isFinite(parsed) ? Math.min(3, Math.max(0, parsed)) : 0;
                       updateFit(d => { d.gkRefinePasses = clamped; });
                     }}
-                    className="w-20 bg-gray-900 border border-gray-700 rounded px-2 py-1 text-xs text-cyan-400 font-mono outline-none focus:border-cyan-500"
+                    className="w-20 bg-nf-bg border border-nf-border rounded-nf-sm px-2 py-1 text-xs text-nf-text font-mono outline-none focus:border-nf-primary"
                   />
                 </div>
 

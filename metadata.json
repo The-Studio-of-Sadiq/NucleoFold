@@ -1,6 +1,8 @@
 {
-  "name": "DFMSPH22 - Double Folding Potential Calculator",
-  "description": "Web-based PWA application for DFMSPH22: C program for computing double-folding nucleus-nucleus interaction potentials, Coulomb barriers, density distributions, and analytical fitting.",
+  "name": "NucleoFold - Nuclear Potential Workbench",
+  "description": "NucleoFold: a computational workbench for nucleus-nucleus interaction potentials and Coulomb barriers, powered by the DFMSPH22 double-folding C code.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

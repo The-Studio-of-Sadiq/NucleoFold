@@ -249,8 +249,8 @@ export const PeriodicTablePicker: React.FC<PeriodicTablePickerProps> = ({
   const isCyan = accent === 'cyan';
   const accentText = isCyan ? 'text-cyan-400' : 'text-purple-400';
   const accentSelected = isCyan
-    ? 'border-cyan-400 bg-cyan-500/20 ring-1 ring-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.35)]'
-    : 'border-purple-400 bg-purple-500/20 ring-1 ring-purple-400 shadow-[0_0_10px_rgba(192,132,252,0.35)]';
+    ? 'border-cyan-400 bg-cyan-500/20 ring-1 ring-cyan-400 '
+    : 'border-purple-400 bg-purple-500/20 ring-1 ring-purple-400 ';
   const accentHover = isCyan
     ? 'hover:border-cyan-400/80 hover:bg-cyan-500/10'
     : 'hover:border-purple-400/80 hover:bg-purple-500/10';
@@ -264,10 +264,10 @@ export const PeriodicTablePicker: React.FC<PeriodicTablePickerProps> = ({
       aria-labelledby={titleId}
       onClose={onClose}
       {...({ closedby: 'any' } as Record<string, string>)}
-      className="m-auto w-[min(1000px,calc(100vw-1.5rem))] max-h-[90dvh] rounded-xl border border-gray-800 bg-[#0c0c0e] p-0 text-gray-200 shadow-2xl overflow-hidden overscroll-contain open:flex open:flex-col backdrop:bg-black/75 backdrop:backdrop-blur-xs backdrop:overflow-hidden backdrop:overscroll-contain"
+      className="m-auto w-[min(1000px,calc(100vw-1.5rem))] max-h-[90dvh] rounded-xl border border-gray-800 bg-nf-surface p-0 text-gray-200 shadow-2xl overflow-hidden overscroll-contain open:flex open:flex-col backdrop:bg-black/75 backdrop:backdrop-blur-xs backdrop:overflow-hidden backdrop:overscroll-contain"
     >
       {/* Modal Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 bg-[#09090b] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 bg-nf-bg px-4 py-3">
         <div className="flex items-center gap-2 min-w-0">
           <Atom className={`w-4 h-4 shrink-0 ${accentText}`} />
           <h1
@@ -381,7 +381,7 @@ export const PeriodicTablePicker: React.FC<PeriodicTablePickerProps> = ({
       </div>
 
       {/* Footer hint */}
-      <div className="flex items-center justify-between gap-2 border-t border-gray-800 bg-[#09090b] px-4 py-2 text-[10px] font-mono text-gray-500">
+      <div className="flex items-center justify-between gap-2 border-t border-gray-800 bg-nf-bg px-4 py-2 text-[10px] font-mono text-gray-500">
         <span>Click an element to fill Name, Z, A (and c, a for 2pF/3pF densities).</span>
         <span className="hidden sm:inline">Esc or click outside to close</span>
       </div>

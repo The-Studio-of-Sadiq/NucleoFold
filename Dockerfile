@@ -1,4 +1,4 @@
-# Multi-stage Dockerfile for DFMSPH22 PWA (Render / any container host)
+# Multi-stage Dockerfile for NucleoFold (Render / any container host)
 # The C engine ships precompiled as engine/dfmsph22.wasm, so no C compiler is needed.
 FROM node:20-slim AS builder
 
