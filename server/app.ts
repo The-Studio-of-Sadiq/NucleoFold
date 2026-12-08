@@ -8,7 +8,7 @@ import type { CalculationInput } from "../src/types/dfmsph.js";
 /* API routes shared by the local/Render server (server.ts) and the Vercel function (api/index.ts) */
 export const app = express();
 
-app.use(express.json({ limit: "1mb" }));
+app.use(express.json({ limit: "5mb" }));
 
 /* Health Check API */
 app.get("/api/health", (req, res) => {

@@ -195,7 +195,13 @@ int main()
 			}
 		}
 		irup=ii;
-		UCdim[ii]=UC;UCDdim[ii]=UCD;
+		/* Direct/exchange split of the converged potential (written to OUT_U_R.c for the web UI).
+		 * UND and UCD are the direct terms of the last pass; UN and UC already include the exchange used in it.
+		 * Migdal (FUN_UNMF) has no split: the whole UN is stored as direct. */
+		if(key_vNN==2){UNDdim[ii]=UN;Uexdim[ii]=0.;UCDdim[ii]=UC;UCexdim[ii]=0.;}
+		else if(key_vNN<2 && key_exc==1){UNDdim[ii]=UND;Uexdim[ii]=UN-UND;UCDdim[ii]=UCD;UCexdim[ii]=UC-UCD;}
+		else {UNDdim[ii]=UND;Uexdim[ii]=UN-UND;UCDdim[ii]=UC;UCexdim[ii]=0.;}
+		UCdim[ii]=UC;
 		UNdim[ii]=UN;
 		Utotdim[ii]=UNCD;
 		RCMdim[ii]=RCM;

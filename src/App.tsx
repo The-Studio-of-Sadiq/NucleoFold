@@ -5,6 +5,7 @@ import { ReactionForm } from './components/ReactionForm';
 import { PotentialPlot } from './components/PotentialPlot';
 import { DensityPlot } from './components/DensityPlot';
 import { BarrierAnalysis } from './components/BarrierAnalysis';
+import { ScanPanel } from './components/ScanPanel';
 import { CodeViewer } from './components/CodeViewer';
 import { PwaRenderGuide } from './components/PwaRenderGuide';
 import { TheorySection } from './components/TheorySection';
@@ -169,6 +170,13 @@ export default function App() {
         {activeTab === 'barrier' && (
           <div className="space-y-6">
             <BarrierAnalysis output={output} />
+          </div>
+        )}
+
+        {/* Tab 4: Batch Scans */}
+        {activeTab === 'scan' && (
+          <div className="space-y-6">
+            <ScanPanel input={input} cEngineAvailable={cEngineAvailable} />
           </div>
         )}
 

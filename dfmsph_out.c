@@ -21,7 +21,7 @@ void FUN_DFPOUT()
 	fprintf(Out,"%8.2f %8.2f", C2b,C3b);
 	fprintf(Out," %3ld    %6.0f %6.3f %6.3f %8.1e",i1chi2,VWSmem,rWSmem,aWSmem,chi2WSmin);
 	
-	fprintf(Out,"  %4.1f %4.1f %4.1f %5.3f %4.3f  %8.1e",
+	fprintf(Out,"  %8.3f %8.4f %8.4f %6.4f %6.4f  %9.3e",
 				Amemdim[0],Amemdim[1],Amemdim[2],Amemdim[3],Amemdim[4],chi2GKmin);
 
 	fprintf(Out," %6.2f   %2ld    %2ld   %2ld   %2ld",ECM,key_exc,key_vNN,key_DD,key_UC);
@@ -60,12 +60,13 @@ void FUN_DFPOUT()
 	fclose(Out);
 
     f_ex2=fopen(outUR,"w");
-   	fprintf(f_ex2,"  RCM          UN%d          UC   Utot%d     UNWSfit     UNGKfit",key_vNN,NUM);
+   	fprintf(f_ex2,"  RCM          UN%d          UC   Utot%d     UNWSfit     UNGKfit         UND          Uex         UCD         UCex",key_vNN,NUM);
    	for(ii=0;ii<irup;ii++){	/* every grid point, so the web UI can plot the full curve */
-		fprintf(f_ex2,"\n%6.2f %12.4e %12.4e %12.4e %12.4e %12.4e ",
+		fprintf(f_ex2,"\n%6.2f %12.4e %12.4e %12.4e %12.4e %12.4e %12.4e %12.4e %12.4e %12.4e ",
 				RCMdim[ii],UNdim[ii],UCdim[ii],Utotdim[ii],
 				FUN_WSPOT(RCMdim[ii],AP13+AT13,VWSmem,rWSmem,aWSmem),
-				FUN_GKPOT(RCMdim[ii],AP13+AT13,Amemdim[0],Amemdim[1],Amemdim[2],Amemdim[3],Amemdim[4]));
+				FUN_GKPOT(RCMdim[ii],AP13+AT13,Amemdim[0],Amemdim[1],Amemdim[2],Amemdim[3],Amemdim[4]),
+				UNDdim[ii],Uexdim[ii],UCDdim[ii],UCexdim[ii]);
 	}
 	FUN_SEAL(f_ex2);
    	fclose(f_ex2);

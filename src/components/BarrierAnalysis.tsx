@@ -11,10 +11,17 @@ import {
   ReferenceLine
 } from 'recharts';
 import { CalculationOutput } from '../types/dfmsph';
-import { Sparkles, ShieldCheck, Activity, Award, CheckCircle } from 'lucide-react';
+import { Sparkles, ShieldCheck, Activity, Award, Cpu } from 'lucide-react';
 
 interface BarrierAnalysisProps {
   output: CalculationOutput | null;
+}
+
+function formatChi2(val: number): string {
+  if (!Number.isFinite(val)) return '—';
+  if (val === 0) return '0';
+  if (Math.abs(val) < 0.001 || Math.abs(val) >= 1e4) return val.toExponential(3);
+  return val.toFixed(4);
 }
 
 export const BarrierAnalysis: React.FC<BarrierAnalysisProps> = ({ output }) => {
@@ -26,7 +33,7 @@ export const BarrierAnalysis: React.FC<BarrierAnalysisProps> = ({ output }) => {
     );
   }
 
-  const { barrier, fusionData, systemName, E_cm, reducedMassAmu } = output;
+  const { barrier, fusionData, native } = output;
 
   return (
     <div className="space-y-6">
@@ -104,6 +111,180 @@ export const BarrierAnalysis: React.FC<BarrierAnalysisProps> = ({ output }) => {
         </div>
 
       </div>
+
+      {/* Native DFMSPH22 Barrier & Fit Coefficients Card */}
+      {native && (
+        <div className="bg-[#0c0c0e] border border-gray-800 rounded-xl p-4 sm:p-5 shadow-2xl space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-800 pb-3">
+            <div>
+              <h3 className="text-xs font-bold text-gray-300 uppercase tracking-widest flex items-center space-x-2">
+                <Cpu className="w-4 h-4 text-cyan-400 shrink-0" />
+                <span>DFMSPH22 barrier &amp; fit coefficients</span>
+              </h3>
+              <p className="text-[10px] font-mono text-gray-500 mt-0.5">
+                Native C summary (Run #{native.runNumber} • keys: ex={native.key_ex}, vN={native.key_vN}, D={native.key_D}, C={native.key_C})
+              </p>
+            </div>
+            <div className="flex items-center space-x-2 font-mono text-xs">
+              <span className="text-[10px] text-gray-500 uppercase">Force Label:</span>
+              <span className="px-2 py-0.5 rounded bg-cyan-950/70 text-cyan-300 border border-cyan-800/80 font-bold">
+                {native.label || '—'}
+              </span>
+            </div>
+          </div>
+
+          {/* Barrier & Taylor Coefficients Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono text-xs">
+            <div className="bg-black p-2.5 rounded-lg border border-gray-800/80">
+              <span className="text-[9px] text-gray-500 uppercase block">r_bar</span>
+              <span className="text-cyan-400 font-bold">{native.r_bar.toFixed(3)} fm</span>
+            </div>
+            <div className="bg-black p-2.5 rounded-lg border border-gray-800/80">
+              <span className="text-[9px] text-gray-500 uppercase block">B_fus</span>
+              <span className="text-cyan-400 font-bold">{native.B_fus.toFixed(3)} MeV</span>
+            </div>
+            <div className="bg-black p-2.5 rounded-lg border border-gray-800/80">
+              <span className="text-[9px] text-gray-500 uppercase block">ℏω</span>
+              <span className="text-purple-400 font-bold">{native.hbar_omega.toFixed(3)} MeV</span>
+            </div>
+            <div className="bg-black p-2.5 rounded-lg border border-gray-800/80">
+              <span className="text-[9px] text-gray-500 uppercase block" title="Z_P Z_T / (A_P^(1/3) + A_T^(1/3))">
+                BZ = Z_P Z_T/(A_P^⅓+A_T^⅓)
+              </span>
+              <span className="text-gray-200 font-bold">{native.BZ.toFixed(3)} MeV</span>
+            </div>
+            <div className="bg-black p-2.5 rounded-lg border border-gray-800/80">
+              <span className="text-[9px] text-gray-500 uppercase block" title="r_bar / (R_P0 + R_T0)">
+                rat_r = r_bar/(R_P0+R_T0)
+              </span>
+              <span className="text-gray-200 font-bold">{native.rat_r.toFixed(4)}</span>
+            </div>
+            <div className="bg-black p-2.5 rounded-lg border border-gray-800/80">
+              <span className="text-[9px] text-gray-500 uppercase block" title="B_fus / BZ">
+                rat_B = B_fus/BZ
+              </span>
+              <span className="text-gray-200 font-bold">{native.rat_B.toFixed(4)}</span>
+            </div>
+          </div>
+
+          {/* Barrier Expansion, Radii & Adel */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 font-mono text-xs">
+            <div className="bg-black p-3 rounded-lg border border-gray-800/80 space-y-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="text-[10px] text-gray-500 uppercase mr-2">C2b:</span>
+                  <span className="text-amber-300 font-bold">{native.C2b.toFixed(3)} MeV/fm²</span>
+                </div>
+                <div>
+                  <span className="text-[10px] text-gray-500 uppercase mr-2">C3b:</span>
+                  <span className="text-amber-300 font-bold">{native.C3b.toFixed(3)} MeV/fm³</span>
+                </div>
+              </div>
+              <p className="text-[10px] text-gray-400">
+                U(R) ~ B + C2b x² + C3b x³ near the barrier (x = R − r_bar)
+              </p>
+            </div>
+
+            <div className="bg-black p-3 rounded-lg border border-gray-800/80 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span className="text-[9px] text-gray-500 uppercase block">Matter / Nuclear Radii</span>
+                <span className="text-gray-200 font-bold">
+                  R_P0 = {native.RP0.toFixed(3)} fm, R_T0 = {native.RT0.toFixed(3)} fm
+                </span>
+              </div>
+              <div>
+                <span className="text-[9px] text-gray-500 uppercase block">Adel (+AdelCorr)</span>
+                <span className="text-emerald-400 font-bold">
+                  {native.Adel.toFixed(2)} ({native.AdelCorr >= 0 ? '+' : ''}{native.AdelCorr.toFixed(2)}) MeV·fm³
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* WS & GK Fit Blocks */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 font-mono text-xs">
+            {/* WS Fit Block */}
+            <div className="bg-black p-3.5 rounded-lg border border-gray-800/80 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-rose-400">
+                  Woods-Saxon (WS) Fit
+                </span>
+                {native.ws && (
+                  <span className="text-[10px] text-gray-400">{native.ws.points} pts</span>
+                )}
+              </div>
+              {native.ws ? (
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                  <div>
+                    <span className="text-[9px] text-gray-500 block">V0</span>
+                    <span className="text-gray-200 font-bold">{native.ws.V0.toFixed(2)} MeV</span>
+                  </div>
+                  <div>
+                    <span className="text-[9px] text-gray-500 block">r0</span>
+                    <span className="text-gray-200 font-bold">{native.ws.r0.toFixed(3)} fm</span>
+                  </div>
+                  <div>
+                    <span className="text-[9px] text-gray-500 block">a</span>
+                    <span className="text-gray-200 font-bold">{native.ws.a.toFixed(3)} fm</span>
+                  </div>
+                  <div>
+                    <span className="text-[9px] text-gray-500 block">χ²</span>
+                    <span className="text-rose-300 font-bold">{formatChi2(native.ws.chi2)}</span>
+                  </div>
+                </div>
+              ) : (
+                <p className="text-[11px] text-gray-500 italic">WS fit off</p>
+              )}
+            </div>
+
+            {/* GK Fit Block */}
+            <div className="bg-black p-3.5 rounded-lg border border-gray-800/80 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-lime-400">
+                  Gontchar-Kim (GK) Fit
+                </span>
+              </div>
+              {native.gk ? (
+                <>
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-[11px]">
+                    <div>
+                      <span className="text-[9px] text-gray-500 block">A0</span>
+                      <span className="text-gray-200 font-bold">{native.gk.A0.toFixed(3)} MeV</span>
+                    </div>
+                    <div>
+                      <span className="text-[9px] text-gray-500 block">A1</span>
+                      <span className="text-gray-200 font-bold">{native.gk.A1.toFixed(3)} MeV/fm</span>
+                    </div>
+                    <div>
+                      <span className="text-[9px] text-gray-500 block">A2</span>
+                      <span className="text-gray-200 font-bold">{native.gk.A2.toFixed(3)} MeV/fm²</span>
+                    </div>
+                    <div>
+                      <span className="text-[9px] text-gray-500 block">r0</span>
+                      <span className="text-gray-200 font-bold">{native.gk.r0.toFixed(3)} fm</span>
+                    </div>
+                    <div>
+                      <span className="text-[9px] text-gray-500 block">a</span>
+                      <span className="text-gray-200 font-bold">{native.gk.a.toFixed(3)} fm</span>
+                    </div>
+                    <div>
+                      <span className="text-[9px] text-gray-500 block">χ²</span>
+                      <span className="text-lime-300 font-bold">{formatChi2(native.gk.chi2)}</span>
+                    </div>
+                  </div>
+                  <p className="text-[10px] text-gray-400">
+                    U(R) = −(A0 + A1·x + A2·x²) ln(1 + exp(−x/a)), x = R − r0·(A_P^(1/3) + A_T^(1/3))
+                  </p>
+                </>
+              ) : (
+                <p className="text-[11px] text-gray-500 italic">
+                  GK fit off (enable it under C engine settings)
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Wong Formula Fusion Cross-Section Plot */}
       <div className="bg-[#0c0c0e] border border-gray-800 rounded-xl p-3 sm:p-5 shadow-2xl space-y-4 w-full max-w-full min-w-0 overflow-hidden">

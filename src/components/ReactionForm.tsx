@@ -2,9 +2,7 @@ import React from 'react';
 import { 
   Play, 
   RotateCcw, 
-  Layers, 
   Zap, 
-  Settings2, 
   Sliders, 
   Atom, 
   Database,
@@ -12,6 +10,8 @@ import {
 } from 'lucide-react';
 import { CalculationInput, NNInteractionType, DensityType, PresetReaction, NucleusConfig } from '../types/dfmsph';
 import { PeriodicTablePicker, SelectedElementPayload } from './PeriodicTablePicker';
+import { DensityTableInput } from './DensityTableInput';
+import { CEngineSettings } from './CEngineSettings';
 
 interface ReactionFormProps {
   input: CalculationInput;
@@ -47,22 +47,33 @@ export const ReactionForm: React.FC<ReactionFormProps> = ({
       rMax_density: 15.0,
       key_ex: 1,
       key_C: 1,
-      vNN_scale: 1.0
+      vNN_scale: 1.0,
+      key_vN: undefined,
+      key_D: undefined,
+      AdelCorr: undefined,
+      nnParams: undefined,
+      fit: undefined
     }));
   };
 
   const handleProjChange = (field: string, value: any) => {
-    setInput(prev => ({
-      ...prev,
-      proj: { ...prev.proj, [field]: value }
-    }));
+    setInput(prev => {
+      const next = { ...prev.proj, [field]: value };
+      /* Leaving 'table' drops the uploaded table; leaving 2pF/3pF drops the neutron split */
+      if (field === 'densityType' && value !== 'table') delete next.table;
+      if (field === 'densityType' && value !== '2pf' && value !== '3pf') delete next.neutron;
+      return { ...prev, proj: next };
+    });
   };
 
   const handleTargChange = (field: string, value: any) => {
-    setInput(prev => ({
-      ...prev,
-      targ: { ...prev.targ, [field]: value }
-    }));
+    setInput(prev => {
+      const next = { ...prev.targ, [field]: value };
+      /* Leaving 'table' drops the uploaded table; leaving 2pF/3pF drops the neutron split */
+      if (field === 'densityType' && value !== 'table') delete next.table;
+      if (field === 'densityType' && value !== '2pf' && value !== '3pf') delete next.neutron;
+      return { ...prev, targ: next };
+    });
   };
 
   /* Auto estimate c parameter for Fermi density */
@@ -117,6 +128,106 @@ export const ReactionForm: React.FC<ReactionFormProps> = ({
 
   const E_cm = Number(((input.energyLab * input.targ.A) / (input.proj.A + input.targ.A)).toFixed(2));
   const mu_amu = Number(((input.proj.A * input.targ.A) / (input.proj.A + input.targ.A)).toFixed(3));
+
+  const renderNucleusExtras = (key: 'proj' | 'targ', accent: 'cyan' | 'purple') => {
+    const nuc = input[key];
+    const focusCls = accent === 'purple' ? 'focus:border-purple-500' : 'focus:border-cyan-500';
+    return (
+      <>
+        {(nuc.densityType === '2pf' || nuc.densityType === '3pf') && (
+          <div className="pt-1 space-y-2">
+            <label className="inline-flex items-center gap-2 text-[11px] font-mono text-gray-300 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={Boolean(nuc.neutron)}
+                onChange={e => {
+                  const checked = e.target.checked;
+                  setInput(prev => {
+                    const cur = prev[key];
+                    return {
+                      ...prev,
+                      [key]: {
+                        ...cur,
+                        neutron: checked ? { c: cur.c, a: cur.a, w: cur.w } : undefined
+                      }
+                    };
+                  });
+                }}
+                className="rounded border-gray-700 bg-gray-900 text-cyan-500 focus:ring-0"
+              />
+              <span>Separate neutron density (c_n, a_n)</span>
+            </label>
+
+            {nuc.neutron && (
+              <div className={`grid ${nuc.densityType === '3pf' ? 'grid-cols-3' : 'grid-cols-2'} gap-2`}>
+                <div>
+                  <label className="block text-[10px] uppercase font-mono text-gray-400 mb-1">Neutron c_n (fm)</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    value={nuc.neutron.c}
+                    onChange={e => {
+                      const val = parseFloat(e.target.value) || 0;
+                      setInput(prev => {
+                        const cur = prev[key];
+                        if (!cur.neutron) return prev;
+                        return { ...prev, [key]: { ...cur, neutron: { ...cur.neutron, c: val } } };
+                      });
+                    }}
+                    className={`w-full bg-gray-900 border border-gray-700 rounded px-2.5 py-1.5 text-xs text-cyan-400 font-mono outline-none ${focusCls}`}
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] uppercase font-mono text-gray-400 mb-1">Neutron a_n (fm)</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    value={nuc.neutron.a}
+                    onChange={e => {
+                      const val = parseFloat(e.target.value) || 0;
+                      setInput(prev => {
+                        const cur = prev[key];
+                        if (!cur.neutron) return prev;
+                        return { ...prev, [key]: { ...cur, neutron: { ...cur.neutron, a: val } } };
+                      });
+                    }}
+                    className={`w-full bg-gray-900 border border-gray-700 rounded px-2.5 py-1.5 text-xs text-cyan-400 font-mono outline-none ${focusCls}`}
+                  />
+                </div>
+                {nuc.densityType === '3pf' && (
+                  <div>
+                    <label className="block text-[10px] uppercase font-mono text-gray-400 mb-1">Neutron w_n</label>
+                    <input
+                      type="number"
+                      step="0.01"
+                      value={nuc.neutron.w ?? 0}
+                      onChange={e => {
+                        const val = parseFloat(e.target.value) || 0;
+                        setInput(prev => {
+                          const cur = prev[key];
+                          if (!cur.neutron) return prev;
+                          return { ...prev, [key]: { ...cur, neutron: { ...cur.neutron, w: val } } };
+                        });
+                      }}
+                      className={`w-full bg-gray-900 border border-gray-700 rounded px-2.5 py-1.5 text-xs text-cyan-400 font-mono outline-none ${focusCls}`}
+                    />
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {nuc.densityType === 'table' && (
+          <DensityTableInput
+            nucleus={nuc}
+            onChange={updated => setInput(prev => ({ ...prev, [key]: updated }))}
+            accent={accent}
+          />
+        )}
+      </>
+    );
+  };
 
   return (
     <div className="bg-[#0c0c0e] border border-gray-800 rounded-xl p-5 shadow-2xl space-y-5">
@@ -222,6 +333,7 @@ export const ReactionForm: React.FC<ReactionFormProps> = ({
                 <option value="3pf">3-Param Fermi (3pF)</option>
                 <option value="ho">Harmonic Osc (HO)</option>
                 <option value="gauss">Gaussian</option>
+                <option value="table">Tabulated (upload)</option>
               </select>
             </div>
             <div>
@@ -245,6 +357,7 @@ export const ReactionForm: React.FC<ReactionFormProps> = ({
               />
             </div>
           </div>
+          {renderNucleusExtras('proj', 'cyan')}
         </div>
 
         {/* Target Nucleus (2) */}
@@ -315,6 +428,7 @@ export const ReactionForm: React.FC<ReactionFormProps> = ({
                 <option value="3pf">3-Param Fermi (3pF)</option>
                 <option value="ho">Harmonic Osc (HO)</option>
                 <option value="gauss">Gaussian</option>
+                <option value="table">Tabulated (upload)</option>
               </select>
             </div>
             <div>
@@ -338,6 +452,7 @@ export const ReactionForm: React.FC<ReactionFormProps> = ({
               />
             </div>
           </div>
+          {renderNucleusExtras('targ', 'purple')}
         </div>
 
       </div>
@@ -353,7 +468,14 @@ export const ReactionForm: React.FC<ReactionFormProps> = ({
           </label>
           <select
             value={input.nnType}
-            onChange={e => setInput(prev => ({ ...prev, nnType: e.target.value as NNInteractionType }))}
+            onChange={e =>
+              setInput(prev => ({
+                ...prev,
+                nnType: e.target.value as NNInteractionType,
+                key_vN: undefined,
+                key_D: undefined
+              }))
+            }
             className="w-full bg-gray-900 border border-gray-700 rounded px-2.5 py-1.5 text-xs text-gray-200 font-mono outline-none focus:border-cyan-500"
           >
             <option value="m3y_paris">M3Y-Paris Effective Force</option>
@@ -591,6 +713,9 @@ export const ReactionForm: React.FC<ReactionFormProps> = ({
           </div>
         )}
       </div>
+
+      {/* C Engine NN Force Parameters & Fit Settings */}
+      <CEngineSettings input={input} setInput={setInput} selectedEngine={selectedEngine} />
 
       {/* Calculate Button */}
       <div className="pt-1">

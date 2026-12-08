@@ -25,15 +25,44 @@ function j0_bessel(x: number): number {
   return Math.sin(x) / x;
 }
 
-export function calculateNuclearDensity(nuc: NucleusConfig, r: number): number {
+export function hasValidDensityTable(nuc: NucleusConfig): boolean {
+  return Boolean(
+    nuc.table &&
+    Number.isFinite(nuc.table.dr) &&
+    nuc.table.dr > 0 &&
+    Array.isArray(nuc.table.rho_m) &&
+    nuc.table.rho_m.length > 0
+  );
+}
+
+function interpolateTableDensity(arr: number[] | undefined, dr: number, r: number): number {
+  if (!arr || arr.length === 0 || !(dr > 0)) return 0;
+  const rr = r < 0 ? 0 : r;
+  const x = rr / dr;
+  if (x > arr.length - 1 + 1e-12) return 0;
+  const i = Math.floor(x);
+  if (i >= arr.length - 1) return arr[arr.length - 1] ?? 0;
+  const t = x - i;
+  return arr[i] * (1 - t) + arr[i + 1] * t;
+}
+
+function fermiDensityShape(type: '2pf' | '3pf', r: number, c: number, a: number, w: number, fallbackA: number): number {
+  const cVal = c > 0 ? c : 1.07 * Math.pow(fallbackA, 1 / 3);
+  const aVal = a > 0 ? a : 0.54;
+  if (type === '3pf') {
+    return (1.0 + w * (r * r) / (cVal * cVal)) / (1.0 + Math.exp((r - cVal) / aVal));
+  }
+  return 1.0 / (1.0 + Math.exp((r - cVal) / aVal));
+}
+
+function analyticDensityShape(nuc: NucleusConfig, r: number): number {
   if (r < 0) r = 0;
   const c = nuc.c > 0 ? nuc.c : 1.07 * Math.pow(nuc.A, 1 / 3);
   const a = nuc.a > 0 ? nuc.a : 0.54;
 
   switch (nuc.densityType) {
-    case '2pf': {
+    case '2pf':
       return 1.0 / (1.0 + Math.exp((r - c) / a));
-    }
     case '3pf': {
       const w = nuc.w || 0;
       return (1.0 + w * (r * r) / (c * c)) / (1.0 + Math.exp((r - c) / a));
@@ -53,16 +82,113 @@ export function calculateNuclearDensity(nuc: NucleusConfig, r: number): number {
   }
 }
 
-export function getDensityNormFactor(nuc: NucleusConfig): number {
+function integrateDensityShape(shapeFn: (r: number) => number): number {
   const dr = R_DENSITY_MAX / NUM_R_DENSITY;
   let sum = 0;
   for (let i = 0; i < NUM_R_DENSITY; i++) {
     const r = (i + 0.5) * dr;
-    const unnorm = calculateNuclearDensity(nuc, r);
     const w = (i === 0 || i === NUM_R_DENSITY - 1) ? 0.5 : 1.0;
-    sum += w * 4 * Math.PI * r * r * unnorm * dr;
+    sum += w * 4 * Math.PI * r * r * shapeFn(r) * dr;
   }
-  return sum > 0 ? nuc.A / sum : 0.16;
+  return sum;
+}
+
+function hasNeutronSplit(nuc: NucleusConfig): boolean {
+  return Boolean(nuc.neutron && (nuc.densityType === '2pf' || nuc.densityType === '3pf'));
+}
+
+interface CachedDensityNorm {
+  key: string;
+  norm: number;
+  Ip: number;
+  In: number;
+}
+
+const densityNormCache = new WeakMap<NucleusConfig, CachedDensityNorm>();
+
+function getCachedDensityNorms(nuc: NucleusConfig): CachedDensityNorm {
+  const n = nuc.neutron;
+  const key = `${nuc.densityType}|${nuc.Z}|${nuc.A}|${nuc.c}|${nuc.a}|${nuc.w}|${nuc.b_ho ?? ''}|${nuc.alpha_ho ?? ''}|${n ? `${n.c},${n.a},${n.w ?? ''}` : ''}`;
+  const hit = densityNormCache.get(nuc);
+  if (hit && hit.key === key) return hit;
+
+  let norm = 1;
+  let Ip = 0;
+  let In = 0;
+  if (hasNeutronSplit(nuc) && n) {
+    const type = nuc.densityType as '2pf' | '3pf';
+    const nw = n.w ?? nuc.w;
+    Ip = integrateDensityShape(r => fermiDensityShape(type, r, nuc.c, nuc.a, nuc.w || 0, nuc.A));
+    In = integrateDensityShape(r => fermiDensityShape(type, r, n.c, n.a, nw || 0, nuc.A));
+  } else if (!(nuc.densityType === 'table' && hasValidDensityTable(nuc))) {
+    const sum = integrateDensityShape(r => analyticDensityShape(nuc, r));
+    norm = sum > 0 ? nuc.A / sum : 0.16;
+  }
+
+  const entry: CachedDensityNorm = { key, norm, Ip, In };
+  densityNormCache.set(nuc, entry);
+  return entry;
+}
+
+export function calculateNuclearDensity(nuc: NucleusConfig, r: number): number {
+  if (r < 0) r = 0;
+  if (nuc.densityType === 'table' && hasValidDensityTable(nuc)) {
+    return interpolateTableDensity(nuc.table!.rho_m, nuc.table!.dr, r);
+  }
+  if (hasNeutronSplit(nuc) && nuc.neutron) {
+    const type = nuc.densityType as '2pf' | '3pf';
+    const nw = nuc.neutron.w ?? nuc.w;
+    const { Ip, In } = getCachedDensityNorms(nuc);
+    const fp = fermiDensityShape(type, r, nuc.c, nuc.a, nuc.w || 0, nuc.A);
+    const fn = fermiDensityShape(type, r, nuc.neutron.c, nuc.neutron.a, nw || 0, nuc.A);
+    const N = Math.max(0, nuc.A - nuc.Z);
+    const rho_p = Ip > 0 ? (nuc.Z * fp) / Ip : 0;
+    const rho_n = In > 0 ? (N * fn) / In : 0;
+    return rho_p + rho_n;
+  }
+  return analyticDensityShape(nuc, r);
+}
+
+export function getDensityNormFactor(nuc: NucleusConfig): number {
+  if (nuc.densityType === 'table' && hasValidDensityTable(nuc)) {
+    return 1;
+  }
+  if (hasNeutronSplit(nuc)) {
+    return 1;
+  }
+  return getCachedDensityNorms(nuc).norm;
+}
+
+/* Absolute charge, point-proton, point-neutron and matter densities (fm^-3) at radius r */
+export function protonNeutronDensities(nuc: NucleusConfig, r: number): { c: number; p: number; n: number; m: number } {
+  if (r < 0) r = 0;
+  if (nuc.densityType === 'table' && hasValidDensityTable(nuc)) {
+    const t = nuc.table!;
+    return {
+      c: interpolateTableDensity(t.rho_c, t.dr, r),
+      p: interpolateTableDensity(t.rho_p, t.dr, r),
+      n: interpolateTableDensity(t.rho_n, t.dr, r),
+      m: interpolateTableDensity(t.rho_m, t.dr, r)
+    };
+  }
+  if (hasNeutronSplit(nuc) && nuc.neutron) {
+    const type = nuc.densityType as '2pf' | '3pf';
+    const nw = nuc.neutron.w ?? nuc.w;
+    const { Ip, In } = getCachedDensityNorms(nuc);
+    const fp = fermiDensityShape(type, r, nuc.c, nuc.a, nuc.w || 0, nuc.A);
+    const fn = fermiDensityShape(type, r, nuc.neutron.c, nuc.neutron.a, nw || 0, nuc.A);
+    const N = Math.max(0, nuc.A - nuc.Z);
+    const p = Ip > 0 ? (nuc.Z * fp) / Ip : 0;
+    const n = In > 0 ? (N * fn) / In : 0;
+    return { c: p, p, n, m: p + n };
+  }
+  const norm = getCachedDensityNorms(nuc).norm;
+  const m = norm * analyticDensityShape(nuc, r);
+  const pRatio = nuc.A > 0 ? nuc.Z / nuc.A : 0;
+  const nRatio = nuc.A > 0 ? Math.max(0, nuc.A - nuc.Z) / nuc.A : 0;
+  const p = pRatio * m;
+  const n = nRatio * m;
+  return { c: p, p, n, m };
 }
 
 export function computeDensityFT(nuc: NucleusConfig, normFactor: number): { qArray: number[]; ftArray: number[] } {

@@ -10,7 +10,8 @@ import {
   CheckCircle2, 
   Layers, 
   Sparkles,
-  Smartphone
+  Smartphone,
+  ListOrdered
 } from 'lucide-react';
 import { PresetReaction } from '../types/dfmsph';
 
@@ -93,6 +94,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               { id: 'calculator', label: 'Potential V(R)', icon: LineChart },
               { id: 'density', label: 'Densities ρ(r)', icon: Layers },
               { id: 'barrier', label: 'Coulomb Barrier', icon: Sparkles },
+              { id: 'scan', label: 'Batch Scans', icon: ListOrdered },
               { id: 'code', label: 'C Code & CLI', icon: Code2 },
               { id: 'guide', label: 'Render & PWA', icon: Server },
               { id: 'theory', label: 'Theory', icon: BookOpen },
@@ -184,6 +186,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             { id: 'calculator', label: 'Potential V(R)', icon: LineChart },
             { id: 'density', label: 'Densities ρ(r)', icon: Layers },
             { id: 'barrier', label: 'Coulomb Barrier', icon: Sparkles },
+            { id: 'scan', label: 'Batch Scans', icon: ListOrdered },
             { id: 'code', label: 'C Code', icon: Code2 },
             { id: 'guide', label: 'Deploy & PWA', icon: Server },
             { id: 'theory', label: 'Theory', icon: BookOpen },
